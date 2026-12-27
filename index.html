@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>9と3/4番線</title>
+  <meta property="og:title" content="9と3/4番線">
+  <meta property="og:description" content="右が9番線・左が10番線。9とa分のb番線を目測で狙い続ける無限チャレンジ！">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nattogames.github.io/Platform-9-and-3-4/">
+  <meta name="twitter:card" content="summary">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap');
@@ -193,10 +198,10 @@
               もう一度挑戦
             </button>
             <div class="grid grid-cols-2 gap-2">
-              <button id="btnTweetX" type="button" class="game-btn py-2 px-3 rounded-xl bg-black hover:bg-neutral-900 border border-white/20 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5">
+              <a id="btnTweetX" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="game-btn py-2 px-3 rounded-xl bg-black hover:bg-neutral-900 border border-white/20 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5">
                 <span class="text-sm leading-none">𝕏</span>
                 <span>結果をポスト</span>
-              </button>
+              </a>
               <button id="btnSaveVideo" type="button" class="game-btn py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
                 <span id="btnSaveVideoLabel">動画を書き出し中…</span>
               </button>
@@ -1018,6 +1023,7 @@
         state.phase = 'RESULT';
         resultOverlay.classList.remove('hidden');
         btnRetry.textContent = state.mode === 'TUTORIAL' ? 'もう一度 9と3/4番線に挑戦' : '連続チャレンジに再挑戦';
+        btnTweetX.href = buildTweetIntentUrl();
 
         // リザルト画面を1.8秒間キャンバスに映したまま録画してから確定させる！
         state.resultRecPending = state.stageRecorders.length > 0;
@@ -1066,13 +1072,31 @@
         }, 1800);
       }
 
-      function buildShareText() {
+      const GAME_URL = 'https://nattogames.github.io/Platform-9-and-3-4/';
+      const GAME_HASHTAG = '9と4分の3番線';
+
+      function buildResultBodyText() {
         const r = state.lastResult;
         if (!r) return '';
         if (state.mode === 'ENDLESS') {
-          return `【9と3/4番線】連続チャレンジ 記録：${state.streak}連続突破（自己ベスト ${state.bestStreak}）\n最後：${r.targetLabel} に対し ${r.actualVal.toFixed(3)}番線『${r.outcome.title}』\n#9と4分の3番線`;
+          return `【9と3/4番線】連続チャレンジ 記録：${state.streak}連続突破（自己ベスト ${state.bestStreak}）\n最後：${r.targetLabel} に対し ${r.actualVal.toFixed(3)}番線『${r.outcome.title}』`;
         }
-        return `【9と3/4番線】${r.actualVal.toFixed(3)}番線に突撃！『${r.outcome.title}』\n#9と4分の3番線`;
+        return `【9と3/4番線】${r.actualVal.toFixed(3)}番線に突撃！『${r.outcome.title}』`;
+      }
+
+      function buildShareText() {
+        const body = buildResultBodyText();
+        if (!body) return '';
+        return `${body}\n#${GAME_HASHTAG}\n${GAME_URL}`;
+      }
+
+      function buildTweetIntentUrl() {
+        const body = buildResultBodyText();
+        return (
+          'https://x.com/intent/tweet?text=' + encodeURIComponent(body) +
+          '&url=' + encodeURIComponent(GAME_URL) +
+          '&hashtags=' + encodeURIComponent(GAME_HASHTAG)
+        );
       }
 
       function copyShareText() {
@@ -1082,17 +1106,6 @@
           navigator.clipboard.writeText(text).then(() => showToast('コピーしました')).catch(() => fallbackCopy(text));
         } else {
           fallbackCopy(text);
-        }
-      }
-
-      function tweetResult() {
-        const text = buildShareText();
-        if (!text) return;
-        const intentUrl = 'https://x.com/intent/tweet?text=' + encodeURIComponent(text);
-        const win = window.open(intentUrl, '_blank', 'noopener,noreferrer');
-        if (!win) {
-          copyShareText();
-          showToast('ポップアップがブロックされたため結果をコピーしました');
         }
       }
 
@@ -2216,8 +2229,8 @@
       });
 
       document.getElementById('btnShare').addEventListener('click', copyShareText);
-      btnTweetX.addEventListener('click', tweetResult);
       btnSaveVideo.addEventListener('click', saveReplayVideo);
+      btnTweetX.addEventListener('pointerdown', () => { btnTweetX.href = buildTweetIntentUrl(); });
       document.getElementById('btnBackTitle').addEventListener('click', goHome);
 
       document.getElementById('btnGallery').addEventListener('click', () => {
