@@ -16,6 +16,7 @@
       margin: 0;
       padding: 0;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       font-family: 'Inter', 'Noto Sans JP', sans-serif;
       background-color: #090d16;
@@ -65,7 +66,7 @@
     }
   </style>
 </head>
-<body class="flex flex-col h-screen w-screen bg-[#090d16] text-slate-100">
+<body class="flex flex-col h-[100dvh] w-screen bg-[#090d16] text-slate-100">
 
   <!-- Minimal Product Header -->
   <header class="flex items-center justify-between px-4 sm:px-6 py-2.5 bg-slate-950/90 border-b border-white/10 shrink-0 z-20">
@@ -110,7 +111,7 @@
   <!-- Main Viewport -->
   <main class="relative flex-1 flex flex-col min-h-0 overflow-hidden">
     <div id="canvasContainer" class="relative flex-1 w-full min-h-0 bg-slate-900 overflow-hidden">
-      <canvas id="gameCanvas" class="block w-full h-full cursor-crosshair"></canvas>
+      <canvas id="gameCanvas" class="block w-full h-full cursor-crosshair" style="touch-action: none;"></canvas>
 
       <!-- Floating Target Plaque HUD (Visible during play) -->
       <div id="targetHud" class="hidden pointer-events-none absolute top-3 sm:top-4 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center">
@@ -198,10 +199,10 @@
               もう一度挑戦
             </button>
             <div class="grid grid-cols-2 gap-2">
-              <a id="btnTweetX" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="game-btn py-2 px-3 rounded-xl bg-black hover:bg-neutral-900 border border-white/20 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5">
+              <button id="btnTweetX" type="button" class="game-btn py-2 px-3 rounded-xl bg-black hover:bg-neutral-900 border border-white/20 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5">
                 <span class="text-sm leading-none">𝕏</span>
                 <span>結果をポスト</span>
-              </a>
+              </button>
               <button id="btnSaveVideo" type="button" class="game-btn py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
                 <span id="btnSaveVideoLabel">動画を書き出し中…</span>
               </button>
@@ -236,7 +237,7 @@
     </div>
 
     <!-- Clean Bottom Controls -->
-    <div id="controlsBar" class="flex items-center justify-between gap-3 px-4 sm:px-6 py-2.5 bg-slate-950/95 border-t border-white/10 shrink-0 z-20">
+    <div id="controlsBar" class="flex items-center justify-between gap-3 px-4 sm:px-6 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] bg-slate-950/95 border-t border-white/10 shrink-0 z-20">
       <div class="flex items-center gap-2">
         <button id="btnLeft" type="button" class="game-btn w-14 sm:w-18 h-11 sm:h-12 rounded-xl bg-white/5 hover:bg-white/10 active:bg-white/20 border border-white/10 text-white font-black text-base flex items-center justify-center">
           ◀
@@ -573,6 +574,7 @@
         touchLeft: false,
         touchRight: false,
         pointerDragging: false,
+        pointerDragDir: 0,
         stepCooldown: 0,
         time: 0,
         captureStream: null,
@@ -659,14 +661,18 @@
       }
 
       // 0.0 = Left edge of pillar (10番線), 1.0 = Right edge of pillar (9番線)
+      function getPillarMetrics() {
+        const isNarrow = viewW < 520;
+        const margin = isNarrow ? Math.max(54, viewW * 0.17) : Math.max(84, viewW * 0.295);
+        const span = Math.max(128, viewW - margin * 2);
+        return { margin, span };
+      }
       function normToScreenX(normX) {
-        const margin = Math.max(84, viewW * 0.295);
-        const span = Math.max(136, viewW - margin * 2);
+        const { margin, span } = getPillarMetrics();
         return margin + normX * span;
       }
       function screenToNormX(screenX) {
-        const margin = Math.max(84, viewW * 0.295);
-        const span = Math.max(136, viewW - margin * 2);
+        const { margin, span } = getPillarMetrics();
         return (screenX - margin) / span;
       }
 
@@ -1023,7 +1029,6 @@
         state.phase = 'RESULT';
         resultOverlay.classList.remove('hidden');
         btnRetry.textContent = state.mode === 'TUTORIAL' ? 'もう一度 9と3/4番線に挑戦' : '連続チャレンジに再挑戦';
-        btnTweetX.href = buildTweetIntentUrl();
 
         // リザルト画面を1.8秒間キャンバスに映したまま録画してから確定させる！
         state.resultRecPending = state.stageRecorders.length > 0;
@@ -1090,13 +1095,34 @@
         return `${body}\n#${GAME_HASHTAG}\n${GAME_URL}`;
       }
 
+      function isMobileDevice() {
+        return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '') || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      }
+
       function buildTweetIntentUrl() {
-        const body = buildResultBodyText();
-        return (
-          'https://x.com/intent/tweet?text=' + encodeURIComponent(body) +
-          '&url=' + encodeURIComponent(GAME_URL) +
-          '&hashtags=' + encodeURIComponent(GAME_HASHTAG)
-        );
+        // Put result + hashtag + URL together in text so both mobile X app and desktop web prefill reliably
+        return 'https://x.com/intent/tweet?text=' + encodeURIComponent(buildShareText());
+      }
+
+      async function shareToX() {
+        const fullText = buildShareText();
+        if (!fullText) return;
+        const intentUrl = buildTweetIntentUrl();
+
+        // On mobile, use native Share Sheet first (opens X app cleanly with prefilled text on iOS/Android!)
+        if (isMobileDevice() && typeof navigator.share === 'function') {
+          try {
+            await navigator.share({ text: fullText });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        const win = window.open(intentUrl, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          window.location.href = intentUrl;
+        }
       }
 
       function copyShareText() {
@@ -1109,22 +1135,37 @@
         }
       }
 
-      function saveReplayVideo() {
+      async function saveReplayVideo() {
         if (!state.lastClipBlob || state.lastClipBlob.size === 0) {
           showToast('録画データがありません');
           return;
         }
         const ext = state.lastClipMime.includes('mp4') ? 'mp4' : 'webm';
-        const url = URL.createObjectURL(state.lastClipBlob);
-        const a = document.createElement('a');
-        a.href = url;
         const isTut = state.lastClipEndStage === 0;
         const rangeTag = isTut
           ? 'tutorial'
           : (state.lastClipStartStage === state.lastClipEndStage
               ? `stage${state.lastClipEndStage}`
               : `stage${state.lastClipStartStage}-${state.lastClipEndStage}`);
-        a.download = `platform_9_75_${rangeTag}.${ext}`;
+        const filename = `platform_9_75_${rangeTag}.${ext}`;
+
+        // Mobile: share video + text directly via native Share Sheet when supported (can post straight to X or Save Video!)
+        if (isMobileDevice() && typeof navigator.share === 'function' && typeof File !== 'undefined') {
+          try {
+            const file = new File([state.lastClipBlob], filename, { type: state.lastClipMime });
+            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], text: buildShareText() });
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        const url = URL.createObjectURL(state.lastClipBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -1164,6 +1205,7 @@
       // ==========================================
       function update(dt) {
         state.time += dt;
+        state.pointerDragDir *= Math.pow(0.001, dt);
         if (state.shakeIntensity > 0) state.shakeIntensity = Math.max(0, state.shakeIntensity - dt * 36);
 
         state.pigeons.forEach(p => {
@@ -1398,22 +1440,24 @@
         ctx.strokeRect(pillarLeft - plinthPad, plinthTop, pillarW + plinthPad * 2, plinthH);
 
         // 3. Iconic White Square Hanging Signs: Left = 10, Right = 9
-        const signY = wallBottom * 0.36;
-        drawPlatformSign(pillarLeft - 42, signY, '10', pillarLeft - bevelW);
-        drawPlatformSign(pillarRight + 42, signY, '9', pillarRight + bevelW);
+        const isNarrow = viewW < 520;
+        const signOffset = isNarrow ? 30 : 42;
+        const signSize = isNarrow ? 38 : 52;
+        const signY = wallBottom * 0.38;
+        drawPlatformSign(pillarLeft - signOffset, signY, '10', pillarLeft - bevelW, signSize);
+        drawPlatformSign(pillarRight + signOffset, signY, '9', pillarRight + bevelW, signSize);
       }
 
-      function drawPlatformSign(x, y, numLabel, attachX) {
+      function drawPlatformSign(x, y, numLabel, attachX, size = 52) {
         ctx.strokeStyle = '#334155';
-        ctx.lineWidth = 4;
+        ctx.lineWidth = size < 44 ? 3 : 4;
         ctx.beginPath();
-        ctx.moveTo(attachX, y - 5);
-        ctx.lineTo(x, y - 5);
-        ctx.moveTo(attachX, y + 5);
-        ctx.lineTo(x, y + 5);
+        ctx.moveTo(attachX, y - 4);
+        ctx.lineTo(x, y - 4);
+        ctx.moveTo(attachX, y + 4);
+        ctx.lineTo(x, y + 4);
         ctx.stroke();
 
-        const size = 52;
         ctx.save();
         ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
         ctx.shadowBlur = 8;
@@ -1427,7 +1471,7 @@
         ctx.strokeRect(x - size / 2, y - size / 2, size, size);
 
         ctx.fillStyle = '#1e293b';
-        ctx.font = '900 30px "Inter", sans-serif';
+        ctx.font = `900 ${Math.round(size * 0.58)}px "Inter", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(numLabel, x, y + 1);
@@ -1523,8 +1567,8 @@
           ctx.restore();
         }
 
-        const movingLeft = state.phase === 'AIMING' && (state.keys.left || state.touchLeft);
-        const movingRight = state.phase === 'AIMING' && (state.keys.right || state.touchRight);
+        const movingLeft = state.phase === 'AIMING' && (state.keys.left || state.touchLeft || state.pointerDragDir < -0.002);
+        const movingRight = state.phase === 'AIMING' && (state.keys.right || state.touchRight || state.pointerDragDir > 0.002);
         const isWalking = movingLeft || movingRight;
         const isDashing = state.phase === 'DASHING';
 
@@ -1882,33 +1926,35 @@
         if (state.phase === 'TITLE') return;
         const cfg = state.config;
 
-        // Top-left & Top-right subtle Score / Best pill burned into video
+        // Top-left Score / Best pill (wide screens only so portrait mobile never overlaps target plaque)
         ctx.save();
-        const padX = 14;
-        const padY = 12;
-        ctx.fillStyle = 'rgba(9, 13, 22, 0.72)';
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.roundRect(padX, padY, 134, 34, 10);
-        ctx.fill();
-        ctx.stroke();
+        if (viewW >= 540) {
+          const padX = 14;
+          const padY = 12;
+          ctx.fillStyle = 'rgba(9, 13, 22, 0.72)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(padX, padY, 134, 34, 10);
+          ctx.fill();
+          ctx.stroke();
 
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '700 10px "Inter", sans-serif';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('SCORE', padX + 12, padY + 17);
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = '900 15px "Inter", monospace';
-        ctx.fillText(String(state.streak), padX + 54, padY + 17);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '700 10px "Inter", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('SCORE', padX + 12, padY + 17);
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = '900 15px "Inter", monospace';
+          ctx.fillText(String(state.streak), padX + 54, padY + 17);
 
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '700 10px "Inter", sans-serif';
-        ctx.fillText('BEST', padX + 82, padY + 17);
-        ctx.fillStyle = '#34d399';
-        ctx.font = '900 14px "Inter", monospace';
-        ctx.fillText(String(state.bestStreak), padX + 114, padY + 17);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '700 10px "Inter", sans-serif';
+          ctx.fillText('BEST', padX + 82, padY + 17);
+          ctx.fillStyle = '#34d399';
+          ctx.font = '900 14px "Inter", monospace';
+          ctx.fillText(String(state.bestStreak), padX + 114, padY + 17);
+        }
 
         // Top-Center Target Fraction Plaque (during AIMING, DASHING, ANIMATING)
         if (state.phase === 'AIMING' || state.phase === 'DASHING' || state.phase === 'ANIMATING') {
@@ -2230,7 +2276,7 @@
 
       document.getElementById('btnShare').addEventListener('click', copyShareText);
       btnSaveVideo.addEventListener('click', saveReplayVideo);
-      btnTweetX.addEventListener('pointerdown', () => { btnTweetX.href = buildTweetIntentUrl(); });
+      btnTweetX.addEventListener('click', shareToX);
       document.getElementById('btnBackTitle').addEventListener('click', goHome);
 
       document.getElementById('btnGallery').addEventListener('click', () => {
@@ -2274,19 +2320,55 @@
         }
       });
 
+      function trackFingerX(clientX) {
+        if (state.phase !== 'AIMING') return;
+        const rect = canvas.getBoundingClientRect();
+        const nextNormX = Math.max(-0.24, Math.min(1.24, screenToNormX(clientX - rect.left)));
+        const delta = nextNormX - state.playerNormX;
+        if (Math.abs(delta) > 0.001) {
+          state.pointerDragDir = delta;
+          if (state.stepCooldown <= 0) {
+            sfx.step();
+            state.stepCooldown = 0.14;
+          }
+        }
+        state.playerNormX = nextNormX;
+      }
+
       canvas.addEventListener('pointerdown', (e) => {
         if (state.phase !== 'AIMING') return;
+        e.preventDefault();
         sfx.init();
         state.pointerDragging = true;
-        const rect = canvas.getBoundingClientRect();
-        state.playerNormX = Math.max(-0.24, Math.min(1.24, screenToNormX(e.clientX - rect.left)));
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        trackFingerX(e.clientX);
       });
       canvas.addEventListener('pointermove', (e) => {
         if (!state.pointerDragging || state.phase !== 'AIMING') return;
-        const rect = canvas.getBoundingClientRect();
-        state.playerNormX = Math.max(-0.24, Math.min(1.24, screenToNormX(e.clientX - rect.left)));
+        e.preventDefault();
+        trackFingerX(e.clientX);
       });
-      window.addEventListener('pointerup', () => { state.pointerDragging = false; });
+      canvas.addEventListener('pointerup', (e) => {
+        state.pointerDragging = false;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+      });
+      canvas.addEventListener('pointercancel', () => { state.pointerDragging = false; });
+
+      // Explicit touch listeners with passive:false for rock-solid iOS Safari / Android finger tracking
+      canvas.addEventListener('touchstart', (e) => {
+        if (state.phase !== 'AIMING' || !e.touches.length) return;
+        e.preventDefault();
+        sfx.init();
+        state.pointerDragging = true;
+        trackFingerX(e.touches[0].clientX);
+      }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => {
+        if (state.phase !== 'AIMING' || !e.touches.length) return;
+        e.preventDefault();
+        trackFingerX(e.touches[0].clientX);
+      }, { passive: false });
+      canvas.addEventListener('touchend', () => { state.pointerDragging = false; });
+      canvas.addEventListener('touchcancel', () => { state.pointerDragging = false; });
 
       window.addEventListener('keydown', (e) => {
         if (e.code === 'ArrowLeft' || e.code === 'KeyA') state.keys.left = true;
