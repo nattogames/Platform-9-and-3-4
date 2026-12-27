@@ -76,7 +76,7 @@
         <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-400 text-slate-950 font-black text-sm tracking-tight shadow shrink-0">
           9¾
         </span>
-        <span class="hidden sm:inline whitespace-nowrap font-black text-base tracking-wide text-slate-100 group-hover:text-amber-300 transition-colors">
+        <span id="hdrTitleText" class="hidden sm:inline whitespace-nowrap font-black text-base tracking-wide text-slate-100 group-hover:text-amber-300 transition-colors">
           9と3/4番線
         </span>
       </button>
@@ -99,9 +99,20 @@
       </div>
 
       <button id="btnGallery" type="button" class="game-btn whitespace-nowrap flex items-center gap-1 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-1.5 rounded-lg">
-        <span>図鑑</span>
+        <span id="btnGalleryLabel">図鑑</span>
         <span id="hudCollectionCount" class="font-mono text-[11px] text-amber-300">0/7</span>
       </button>
+
+      <select id="btnLang" class="game-btn h-8 px-1.5 sm:px-2 max-w-[76px] sm:max-w-none bg-slate-900/90 hover:bg-white/10 border border-white/15 text-slate-200 text-[11px] font-bold rounded-lg shrink-0 cursor-pointer outline-none" aria-label="Select language">
+        <option value="ja">日本語</option>
+        <option value="en">English</option>
+        <option value="ko">한국어</option>
+        <option value="zh-CN">简体中文</option>
+        <option value="zh-TW">繁體中文</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="pt">Português</option>
+      </select>
 
       <button id="btnMute" type="button" class="game-btn w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-sm rounded-lg shrink-0" aria-label="音声切り替え">
         🔊
@@ -152,10 +163,10 @@
           <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 font-black text-2xl shadow-lg shadow-amber-500/20 mb-4">
             9¾
           </div>
-          <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-1.5">
+          <h1 id="titleHeading" class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-1.5">
             9と3/4番線
           </h1>
-          <p class="text-xs text-slate-400 mb-6">
+          <p id="titleSubtitle" class="text-xs text-slate-400 mb-6">
             右が9番線・左が10番線。位置を合わせて突撃。
           </p>
 
@@ -176,13 +187,13 @@
           <div class="text-xs font-extrabold tracking-[0.2em] uppercase text-emerald-400 mb-2">
             TUTORIAL COMPLETE
           </div>
-          <h2 class="text-2xl font-black text-white mb-2">
+          <h2 id="tutClearHeading" class="text-2xl font-black text-white mb-2">
             9と3/4番線 突破！
           </h2>
           <p id="tutClearStat" class="font-mono text-sm text-emerald-300 mb-4">
             9.750番線（誤差 0cm）
           </p>
-          <p class="text-xs text-slate-400 leading-relaxed mb-6">
+          <p id="tutClearDesc" class="text-xs text-slate-400 leading-relaxed mb-6">
             ここからは連続チャレンジ。<br>
             クリアすると自動で次の分数へ進みます。
           </p>
@@ -202,7 +213,7 @@
             <div class="grid grid-cols-2 gap-2">
               <button id="btnPostResult" type="button" class="game-btn py-2 px-3 rounded-xl bg-black hover:bg-neutral-900 border border-white/20 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5">
                 <span class="text-sm leading-none">𝕏</span>
-                <span>結果をポスト</span>
+                <span id="btnPostLabel">結果をポスト</span>
               </button>
               <button id="btnSaveVideo" type="button" class="game-btn py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
                 <span id="btnSaveVideoLabel">動画を書き出し中…</span>
@@ -224,7 +235,7 @@
       <div id="galleryModal" class="hidden absolute inset-0 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm z-30">
         <div class="animate-pop w-full max-w-md max-h-[82vh] flex flex-col bg-slate-950 border border-white/15 rounded-3xl shadow-2xl overflow-hidden">
           <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-            <h3 class="font-black text-sm sm:text-base text-white">コレクション（全7種）</h3>
+            <h3 id="galleryTitle" class="font-black text-sm sm:text-base text-white">コレクション（全7種）</h3>
             <button id="btnCloseGallery" type="button" class="game-btn text-slate-400 hover:text-white font-bold px-2 py-1 rounded">✕</button>
           </div>
           <div id="galleryList" class="p-4 space-y-2.5 overflow-y-auto text-xs sm:text-sm"></div>
@@ -252,10 +263,8 @@
         <span id="btnDashLabel">突撃</span>
       </button>
 
-      <div class="hidden sm:flex items-center gap-2 text-[11px] text-slate-500 font-semibold">
-        <span>← → 移動</span>
-        <span>/</span>
-        <span>Space 突撃</span>
+      <div id="keyHintBar" class="hidden sm:flex items-center gap-2 text-[11px] text-slate-500 font-semibold">
+        <span id="keyHintText">← → 移動 / Space 突撃</span>
       </div>
     </div>
   </main>
@@ -263,6 +272,508 @@
   <script>
     (function () {
       'use strict';
+
+      // ==========================================
+      // 0. Multilingual Dictionary (8 Languages)
+      // ==========================================
+      const SUPPORTED_LANGS = ['ja', 'en', 'ko', 'zh-CN', 'zh-TW', 'es', 'fr', 'pt'];
+
+      const I18N = {
+        ja: {
+          docTitle: '9と3/4番線',
+          titleHeading: '9と3/4番線',
+          titleSubtitle: '右が9番線・左が10番線。位置を合わせて突撃。',
+          btnStartNew: 'スタート',
+          btnStartTut: 'チュートリアル (9と3/4番線)',
+          btnStartEndless: '連続チャレンジから始める',
+          btnGallery: '図鑑',
+          galleryTitle: 'コレクション（全7種）',
+          unlocked: '発見済み',
+          locked: '未発見',
+          lockedTitle: '未発見',
+          tutClearHeading: '9と3/4番線 突破！',
+          tutClearDesc: 'ここからは連続チャレンジ。<br>クリアすると自動で次の分数へ進みます。',
+          btnEnterEndless: '連続チャレンジへ',
+          btnDash: '突撃',
+          btnBoost: '加速！',
+          keyHint: '← → 移動 / Space 突撃',
+          btnRetryTut: 'もう一度 9と3/4番線に挑戦',
+          btnRetryEndless: '連続チャレンジに再挑戦',
+          btnPost: '結果をポスト',
+          btnVideoRendering: '動画を書き出し中…',
+          btnVideoSave: 'プレイ動画を保存',
+          btnVideoNone: '録画なし',
+          btnCopy: '結果をコピー',
+          btnTitle: 'タイトルへ',
+          toastCopied: 'コピーしました',
+          toastNoVideo: '録画データがありません',
+          toastVideoTut: 'プレイ動画を保存しました',
+          resStreak: '連続突破',
+          resBest: '自己ベスト',
+          resImpact: '突撃位置',
+          resTargetPin: '正解',
+          dirLeft: '左（10寄り）',
+          dirRight: '右（9寄り）',
+          hashtag: '9と4分の3番線',
+          plaque: { mode: 'post', conn: 'と', suffix: '番線' },
+          fmtPlatformVal: (v) => `${v.toFixed(3)} 番線`,
+          fmtClearDetail: (v, cm) => `${v.toFixed(3)}番線（誤差 ${cm}cm）`,
+          fmtTutStat: (v, cm) => `${v.toFixed(3)}番線（誤差 ${cm}cm）`,
+          fmtTargetLabel: (b, a) => `9と${b}/${a}番線`,
+          fmtErrorLine: (label, dec, cm, dir) => `目標 ${label}（${dec}）まで約 ${cm}cm ${dir}`,
+          fmtVideoSingle: (st) => `STAGE ${st} の動画を保存しました`,
+          fmtVideoRange: (s1, s2) => `STAGE ${s1}〜${s2} の動画を保存しました`,
+          fmtShareEndless: (streak, best, label, val, title) =>
+            `【9と3/4番線】連続チャレンジ 記録：${streak}連続突破（自己ベスト ${best}）\n最後：${label} に対し ${val.toFixed(3)}番線『${title}』`,
+          fmtShareTut: (val, title) =>
+            `【9と3/4番線】${val.toFixed(3)}番線に突撃！『${title}』`
+        },
+        en: {
+          docTitle: 'Platform 9¾',
+          titleHeading: 'Platform 9¾',
+          titleSubtitle: 'Platform 9 is on the right, 10 on the left. Aim and charge!',
+          btnStartNew: 'Play',
+          btnStartTut: 'Tutorial (Platform 9¾)',
+          btnStartEndless: 'Start Endless Mode',
+          btnGallery: 'Index',
+          galleryTitle: 'Outcomes (7 Total)',
+          unlocked: 'Unlocked',
+          locked: 'Locked',
+          lockedTitle: 'Undiscovered',
+          tutClearHeading: 'Platform 9¾ Cleared!',
+          tutClearDesc: 'Entering Endless Challenge.<br>Each clear advances automatically to harder fractions.',
+          btnEnterEndless: 'Start Endless Mode',
+          btnDash: 'CHARGE',
+          btnBoost: 'BOOST!',
+          keyHint: '← → Move / Space Charge',
+          btnRetryTut: 'Retry Platform 9¾',
+          btnRetryEndless: 'Retry Endless Mode',
+          btnPost: 'Post on X',
+          btnVideoRendering: 'Rendering video...',
+          btnVideoSave: 'Save Replay Video',
+          btnVideoNone: 'No video',
+          btnCopy: 'Copy Result',
+          btnTitle: 'Title',
+          toastCopied: 'Copied to clipboard!',
+          toastNoVideo: 'No replay recorded',
+          toastVideoTut: 'Replay video saved!',
+          resStreak: 'Streak',
+          resBest: 'Best',
+          resImpact: 'Impact',
+          resTargetPin: 'Target',
+          dirLeft: 'left (toward 10)',
+          dirRight: 'right (toward 9)',
+          hashtag: 'Platform934',
+          plaque: { mode: 'pre', prefix: 'Platform' },
+          fmtPlatformVal: (v) => `Platform ${v.toFixed(3)}`,
+          fmtClearDetail: (v, cm) => `Platform ${v.toFixed(3)} (${cm}cm off)`,
+          fmtTutStat: (v, cm) => `Platform ${v.toFixed(3)} (${cm}cm off)`,
+          fmtTargetLabel: (b, a) => `Platform 9 ${b}/${a}`,
+          fmtErrorLine: (label, dec, cm, dir) => `Target ${label} (${dec}): ~${cm}cm ${dir}`,
+          fmtVideoSingle: (st) => `Saved STAGE ${st} replay!`,
+          fmtVideoRange: (s1, s2) => `Saved STAGE ${s1}-${s2} replay!`,
+          fmtShareEndless: (streak, best, label, val, title) =>
+            `[Platform 9¾] Endless Streak: ${streak} (Best: ${best})\nFinal: ${label} -> Hit ${val.toFixed(3)} "${title}"`,
+          fmtShareTut: (val, title) =>
+            `[Platform 9¾] Charged into Platform ${val.toFixed(3)}! "${title}"`
+        },
+        ko: {
+          docTitle: '9와 3/4 승강장',
+          titleHeading: '9와 3/4 승강장',
+          titleSubtitle: '오른쪽이 9번, 왼쪽이 10번 승강장. 위치를 맞춰 돌진하세요!',
+          btnStartNew: '시작하기',
+          btnStartTut: '튜토리얼 (9와 3/4 승강장)',
+          btnStartEndless: '무한 챌린지 바로 시작',
+          btnGallery: '도감',
+          galleryTitle: '엔딩 도감 (총 7종)',
+          unlocked: '발견함',
+          locked: '미발견',
+          lockedTitle: '미발견',
+          tutClearHeading: '9와 3/4 승강장 돌파!',
+          tutClearDesc: '이제부터 무한 챌린지입니다.<br>성공하면 자동으로 다음 분수로 넘어갑니다.',
+          btnEnterEndless: '무한 챌린지 시작',
+          btnDash: '돌진',
+          btnBoost: '가속!',
+          keyHint: '← → 이동 / Space 돌진',
+          btnRetryTut: '9와 3/4 승강장 다시 도전',
+          btnRetryEndless: '무한 챌린지 다시 도전',
+          btnPost: 'X에 공유',
+          btnVideoRendering: '영상 저장 중...',
+          btnVideoSave: '플레이 영상 저장',
+          btnVideoNone: '녹화 없음',
+          btnCopy: '결과 복사',
+          btnTitle: '타이틀로',
+          toastCopied: '복사되었습니다!',
+          toastNoVideo: '녹화된 영상이 없습니다',
+          toastVideoTut: '플레이 영상을 저장했습니다!',
+          resStreak: '연속 돌파',
+          resBest: '최고 기록',
+          resImpact: '돌진 위치',
+          resTargetPin: '정답',
+          dirLeft: '왼쪽 (10번 쪽)',
+          dirRight: '오른쪽 (9번 쪽)',
+          hashtag: '9와4분의3승강장',
+          plaque: { mode: 'post', conn: '와', suffix: '승강장' },
+          fmtPlatformVal: (v) => `${v.toFixed(3)} 승강장`,
+          fmtClearDetail: (v, cm) => `${v.toFixed(3)} 승강장 (오차 ${cm}cm)`,
+          fmtTutStat: (v, cm) => `${v.toFixed(3)} 승강장 (오차 ${cm}cm)`,
+          fmtTargetLabel: (b, a) => `9와 ${b}/${a} 승강장`,
+          fmtErrorLine: (label, dec, cm, dir) => `목표 ${label} (${dec})까지 약 ${cm}cm ${dir}`,
+          fmtVideoSingle: (st) => `STAGE ${st} 영상을 저장했습니다!`,
+          fmtVideoRange: (s1, s2) => `STAGE ${s1}~${s2} 영상을 저장했습니다!`,
+          fmtShareEndless: (streak, best, label, val, title) =>
+            `[9와 3/4 승강장] 무한 챌린지: ${streak}연속 돌파 (최고 ${best})\n마지막: ${label} -> ${val.toFixed(3)} 승강장 "${title}"`,
+          fmtShareTut: (val, title) =>
+            `[9와 3/4 승강장] ${val.toFixed(3)} 승강장으로 돌진! "${title}"`
+        },
+        'zh-CN': {
+          docTitle: '9¾站台',
+          titleHeading: '9¾站台',
+          titleSubtitle: '右侧是9站台，左侧是10站台。瞄准位置冲刺！',
+          btnStartNew: '开始游戏',
+          btnStartTut: '新手教程 (9¾站台)',
+          btnStartEndless: '直接开始无尽挑战',
+          btnGallery: '图鉴',
+          galleryTitle: '结局图鉴（共7种）',
+          unlocked: '已解锁',
+          locked: '未解锁',
+          lockedTitle: '未发现',
+          tutClearHeading: '突破 9¾站台！',
+          tutClearDesc: '接下来是无尽挑战。<br>通关后会自动进入下一个分数。',
+          btnEnterEndless: '进入无尽挑战',
+          btnDash: '冲刺',
+          btnBoost: '加速！',
+          keyHint: '← → 移动 / Space 冲刺',
+          btnRetryTut: '再次挑战 9¾站台',
+          btnRetryEndless: '再次挑战无尽模式',
+          btnPost: '分享到 X',
+          btnVideoRendering: '正在导出视频…',
+          btnVideoSave: '保存回放视频',
+          btnVideoNone: '无录像',
+          btnCopy: '复制结果',
+          btnTitle: '返回标题',
+          toastCopied: '已复制到剪贴板',
+          toastNoVideo: '没有录像数据',
+          toastVideoTut: '已保存回放视频！',
+          resStreak: '连续突破',
+          resBest: '最高纪录',
+          resImpact: '冲刺位置',
+          resTargetPin: '目标',
+          dirLeft: '偏左（靠10）',
+          dirRight: '偏右（靠9）',
+          hashtag: '9又4分之3站台',
+          plaque: { mode: 'post', conn: '又', suffix: '站台' },
+          fmtPlatformVal: (v) => `${v.toFixed(3)} 站台`,
+          fmtClearDetail: (v, cm) => `${v.toFixed(3)}站台（误差 ${cm}cm）`,
+          fmtTutStat: (v, cm) => `${v.toFixed(3)}站台（误差 ${cm}cm）`,
+          fmtTargetLabel: (b, a) => `9又${b}/${a}站台`,
+          fmtErrorLine: (label, dec, cm, dir) => `距目标 ${label}（${dec}）约 ${cm}cm ${dir}`,
+          fmtVideoSingle: (st) => `已保存 STAGE ${st} 回放！`,
+          fmtVideoRange: (s1, s2) => `已保存 STAGE ${s1}–${s2} 回放！`,
+          fmtShareEndless: (streak, best, label, val, title) =>
+            `【9¾站台】无尽挑战：连续突破 ${streak} 关（最高 ${best}）\n最终：目标 ${label} -> 撞进 ${val.toFixed(3)}站台「${title}」`,
+          fmtShareTut: (val, title) =>
+            `【9¾站台】冲进了 ${val.toFixed(3)}站台！「${title}」`
+        },
+        'zh-TW': {
+          docTitle: '9¾月台',
+          titleHeading: '9¾月台',
+          titleSubtitle: '右側是9月台，左側是10月台。瞄準位置衝刺！',
+          btnStartNew: '開始遊戲',
+          btnStartTut: '教學關卡 (9¾月台)',
+          btnStartEndless: '直接開始無盡挑戰',
+          btnGallery: '圖鑑',
+          galleryTitle: '結局圖鑑（共7種）',
+          unlocked: '已解鎖',
+          locked: '未解鎖',
+          lockedTitle: '未發現',
+          tutClearHeading: '突破 9¾月台！',
+          tutClearDesc: '接下來進入無盡挑戰。<br>過關後會自動進入下一個分數。',
+          btnEnterEndless: '進入無盡挑戰',
+          btnDash: '衝刺',
+          btnBoost: '加速！',
+          keyHint: '← → 移動 / Space 衝刺',
+          btnRetryTut: '再次挑戰 9¾月台',
+          btnRetryEndless: '再次挑戰無盡模式',
+          btnPost: '分享到 X',
+          btnVideoRendering: '正在匯出影片…',
+          btnVideoSave: '儲存重播影片',
+          btnVideoNone: '無錄影',
+          btnCopy: '複製結果',
+          btnTitle: '返回標題',
+          toastCopied: '已複製到剪貼簿',
+          toastNoVideo: '沒有錄影資料',
+          toastVideoTut: '已儲存重播影片！',
+          resStreak: '連續突破',
+          resBest: '最高紀錄',
+          resImpact: '衝刺位置',
+          resTargetPin: '目標',
+          dirLeft: '偏左（靠10）',
+          dirRight: '偏右（靠9）',
+          hashtag: '9又4分之3月台',
+          plaque: { mode: 'post', conn: '又', suffix: '月台' },
+          fmtPlatformVal: (v) => `${v.toFixed(3)} 月台`,
+          fmtClearDetail: (v, cm) => `${v.toFixed(3)}月台（誤差 ${cm}cm）`,
+          fmtTutStat: (v, cm) => `${v.toFixed(3)}月台（誤差 ${cm}cm）`,
+          fmtTargetLabel: (b, a) => `9又${b}/${a}月台`,
+          fmtErrorLine: (label, dec, cm, dir) => `距目標 ${label}（${dec}）約 ${cm}cm ${dir}`,
+          fmtVideoSingle: (st) => `已儲存 STAGE ${st} 重播！`,
+          fmtVideoRange: (s1, s2) => `已儲存 STAGE ${s1}–${s2} 重播！`,
+          fmtShareEndless: (streak, best, label, val, title) =>
+            `【9¾月台】無盡挑戰：連續突破 ${streak} 關（最高 ${best}）\n最終：目標 ${label} -> 撞進 ${val.toFixed(3)}月台「${title}」`,
+          fmtShareTut: (val, title) =>
+            `【9¾月台】衝進了 ${val.toFixed(3)}月台！「${title}」`
+        },
+        es: {
+          docTitle: 'Andén 9¾',
+          titleHeading: 'Andén 9¾',
+          titleSubtitle: 'El andén 9 está a la derecha y el 10 a la izquierda. ¡Apunta y corre!',
+          btnStartNew: 'Jugar',
+          btnStartTut: 'Tutorial (Andén 9¾)',
+          btnStartEndless: 'Modo Infinito',
+          btnGallery: 'Logros',
+          galleryTitle: 'Finales (7 en total)',
+          unlocked: 'Desbloqueado',
+          locked: 'Bloqueado',
+          lockedTitle: 'Sin descubrir',
+          tutClearHeading: '¡Andén 9¾ superado!',
+          tutClearDesc: 'Empieza el Desafío Infinito.<br>Cada acierto avanza automáticamente a fracciones más difíciles.',
+          btnEnterEndless: 'Iniciar Modo Infinito',
+          btnDash: 'CORRER',
+          btnBoost: '¡IMPULSO!',
+          keyHint: '← → Mover / Espacio Correr',
+          btnRetryTut: 'Reintentar Andén 9¾',
+          btnRetryEndless: 'Reintentar Modo Infinito',
+          btnPost: 'Publicar en X',
+          btnVideoRendering: 'Exportando video...',
+          btnVideoSave: 'Guardar video',
+          btnVideoNone: 'Sin video',
+          btnCopy: 'Copiar resultado',
+          btnTitle: 'Título',
+          toastCopied: '¡Copiado al portapapeles!',
+          toastNoVideo: 'No hay video grabado',
+          toastVideoTut: '¡Video guardado!',
+          resStreak: 'Racha',
+          resBest: 'Récord',
+          resImpact: 'Impacto',
+          resTargetPin: 'Meta',
+          dirLeft: 'izquierda (hacia 10)',
+          dirRight: 'derecha (hacia 9)',
+          hashtag: 'Anden934',
+          plaque: { mode: 'pre', prefix: 'Andén' },
+          fmtPlatformVal: (v) => `Andén ${v.toFixed(3)}`,
+          fmtClearDetail: (v, cm) => `Andén ${v.toFixed(3)} (error ${cm}cm)`,
+          fmtTutStat: (v, cm) => `Andén ${v.toFixed(3)} (error ${cm}cm)`,
+          fmtTargetLabel: (b, a) => `Andén 9 ${b}/${a}`,
+          fmtErrorLine: (label, dec, cm, dir) => `Meta ${label} (${dec}): ~${cm}cm ${dir}`,
+          fmtVideoSingle: (st) => `¡Video de STAGE ${st} guardado!`,
+          fmtVideoRange: (s1, s2) => `¡Video de STAGE ${s1}-${s2} guardado!`,
+          fmtShareEndless: (streak, best, label, val, title) =>
+            `[Andén 9¾] Racha infinita: ${streak} (Récord: ${best})\nFinal: ${label} -> Andén ${val.toFixed(3)} "${title}"`,
+          fmtShareTut: (val, title) =>
+            `[Andén 9¾] ¡Choque en el Andén ${val.toFixed(3)}! "${title}"`
+        },
+        fr: {
+          docTitle: 'Voie 9¾',
+          titleHeading: 'Voie 9¾',
+          titleSubtitle: 'La voie 9 est à droite, la 10 à gauche. Visez et foncez !',
+          btnStartNew: 'Jouer',
+          btnStartTut: 'Tutoriel (Voie 9¾)',
+          btnStartEndless: 'Mode Infini',
+          btnGallery: 'Index',
+          galleryTitle: 'Fins (7 au total)',
+          unlocked: 'Débloqué',
+          locked: 'Verrouillé',
+          lockedTitle: 'Inconnu',
+          tutClearHeading: 'Voie 9¾ franchie !',
+          tutClearDesc: 'Place au Défi Infini.<br>Chaque réussite passe automatiquement à la fraction suivante.',
+          btnEnterEndless: 'Lancer le Mode Infini',
+          btnDash: 'FONCER',
+          btnBoost: 'ACCÉLÉRER !',
+          keyHint: '← → Déplacer / Espace Foncer',
+          btnRetryTut: 'Réessayer Voie 9¾',
+          btnRetryEndless: 'Réessayer Mode Infini',
+          btnPost: 'Publier sur X',
+          btnVideoRendering: 'Export vidéo...',
+          btnVideoSave: 'Enregistrer la vidéo',
+          btnVideoNone: 'Pas de vidéo',
+          btnCopy: 'Copier le résultat',
+          btnTitle: 'Titre',
+          toastCopied: 'Copié !',
+          toastNoVideo: 'Aucune vidéo enregistrée',
+          toastVideoTut: 'Vidéo enregistrée !',
+          resStreak: 'Série',
+          resBest: 'Record',
+          resImpact: 'Impact',
+          resTargetPin: 'Cible',
+          dirLeft: 'à gauche (vers 10)',
+          dirRight: 'à droite (vers 9)',
+          hashtag: 'Voie934',
+          plaque: { mode: 'pre', prefix: 'Voie' },
+          fmtPlatformVal: (v) => `Voie ${v.toFixed(3)}`,
+          fmtClearDetail: (v, cm) => `Voie ${v.toFixed(3)} (écart ${cm}cm)`,
+          fmtTutStat: (v, cm) => `Voie ${v.toFixed(3)} (écart ${cm}cm)`,
+          fmtTargetLabel: (b, a) => `Voie 9 ${b}/${a}`,
+          fmtErrorLine: (label, dec, cm, dir) => `Cible ${label} (${dec}) : ~${cm}cm ${dir}`,
+          fmtVideoSingle: (st) => `Vidéo STAGE ${st} enregistrée !`,
+          fmtVideoRange: (s1, s2) => `Vidéo STAGE ${s1}-${s2} enregistrée !`,
+          fmtShareEndless: (streak, best, label, val, title) =>
+            `[Voie 9¾] Série infinie : ${streak} (Record : ${best})\nFin : ${label} -> Voie ${val.toFixed(3)} « ${title} »`,
+          fmtShareTut: (val, title) =>
+            `[Voie 9¾] Foncé dans la Voie ${val.toFixed(3)} ! « ${title} »`
+        },
+        pt: {
+          docTitle: 'Plataforma 9¾',
+          titleHeading: 'Plataforma 9¾',
+          titleSubtitle: 'Plataforma 9 à direita, 10 à esquerda. Mire e corra!',
+          btnStartNew: 'Jogar',
+          btnStartTut: 'Tutorial (Plataforma 9¾)',
+          btnStartEndless: 'Modo Infinito',
+          btnGallery: 'Índice',
+          galleryTitle: 'Finais (7 no total)',
+          unlocked: 'Desbloqueado',
+          locked: 'Bloqueado',
+          lockedTitle: 'Não descoberto',
+          tutClearHeading: 'Plataforma 9¾ superada!',
+          tutClearDesc: 'Começa o Desafio Infinito.<br>Cada acerto avança automaticamente para frações mais difíceis.',
+          btnEnterEndless: 'Iniciar Modo Infinito',
+          btnDash: 'CORRER',
+          btnBoost: 'TURBO!',
+          keyHint: '← → Mover / Espaço Correr',
+          btnRetryTut: 'Tentar Plataforma 9¾ de novo',
+          btnRetryEndless: 'Tentar Modo Infinito de novo',
+          btnPost: 'Postar no X',
+          btnVideoRendering: 'Exportando vídeo...',
+          btnVideoSave: 'Salvar vídeo',
+          btnVideoNone: 'Sem vídeo',
+          btnCopy: 'Copiar resultado',
+          btnTitle: 'Título',
+          toastCopied: 'Copiado!',
+          toastNoVideo: 'Nenhum vídeo gravado',
+          toastVideoTut: 'Vídeo salvo!',
+          resStreak: 'Sequência',
+          resBest: 'Recorde',
+          resImpact: 'Impacto',
+          resTargetPin: 'Alvo',
+          dirLeft: 'esquerda (para 10)',
+          dirRight: 'direita (para 9)',
+          hashtag: 'Plataforma934',
+          plaque: { mode: 'pre', prefix: 'Plataforma' },
+          fmtPlatformVal: (v) => `Plataforma ${v.toFixed(3)}`,
+          fmtClearDetail: (v, cm) => `Plataforma ${v.toFixed(3)} (erro ${cm}cm)`,
+          fmtTutStat: (v, cm) => `Plataforma ${v.toFixed(3)} (erro ${cm}cm)`,
+          fmtTargetLabel: (b, a) => `Plataforma 9 ${b}/${a}`,
+          fmtErrorLine: (label, dec, cm, dir) => `Alvo ${label} (${dec}): ~${cm}cm ${dir}`,
+          fmtVideoSingle: (st) => `Vídeo do STAGE ${st} salvo!`,
+          fmtVideoRange: (s1, s2) => `Vídeo do STAGE ${s1}-${s2} salvo!`,
+          fmtShareEndless: (streak, best, label, val, title) =>
+            `[Plataforma 9¾] Sequência Infinita: ${streak} (Recorde: ${best})\nFinal: ${label} -> Plataforma ${val.toFixed(3)} "${title}"`,
+          fmtShareTut: (val, title) =>
+            `[Plataforma 9¾] Corri para a Plataforma ${val.toFixed(3)}! "${title}"`
+        }
+      };
+
+      const OUTCOMES_I18N = {
+        en: {
+          SUCCESS: { badge: 'Cleared', title: 'Passed right through!', desc: 'Spot-on aim! You slipped straight into the magical platform.', hint: 'Charge within the target fraction tolerance' },
+          HALF_STUCK: { badge: 'So Close', title: 'Half stuck in the pillar!', desc: 'Just centimeters off. Your legs stayed kicking on the muggle side.', hint: 'Miss the target by just a few centimeters' },
+          WALL_CRASH: { badge: 'Solid Brick', title: 'Slammed into solid brick!', desc: 'Your cart exploded on impact in front of stunned commuters.', hint: 'Hit the brick pillar away from the target' },
+          INFINITE_THIRD: { badge: 'Repeating 1/3', title: 'Vibrating at 9.3333... forever', desc: 'Stuck in an endless repeating decimal inside the pillar.', hint: 'Charge near 9.33 when it is not the target' },
+          NORMAL_TRAIN: { badge: 'Commuter', title: 'Boarded a normal train', desc: 'Missed the pillar and rode off on a regular commuter train.', hint: 'Run into the train tracks just beside the pillar' },
+          GLITCH_VOID: { badge: 'Out of Bounds', title: 'Fell into the 9.99 void', desc: 'Clipped through the edge of reality into a white abyss.', hint: 'Charge right at the far-left edge (near 9.99)' },
+          ARRESTED: { badge: 'Trespassing', title: 'Arrested past the platform!', desc: 'Charged way outside the platform into a restricted zone.', hint: 'Charge far beyond the edges of the platform' }
+        },
+        ko: {
+          SUCCESS: { badge: '돌파', title: '기둥을 그대로 통과했다!', desc: '완벽한 눈대중으로 마법 승강장 너머에 도착했습니다.', hint: '목표 승강장의 오차 범위 내로 돌진하기' },
+          HALF_STUCK: { badge: '아까워', title: '몸이 반만 기둥에 끼었다', desc: '불과 몇 센티 차이. 다리만 역에 남아 역무원에게 끌려 나왔습니다.', hint: '정답에서 아주 살짝 벗어나 돌진하기' },
+          WALL_CRASH: { badge: '그냥 벽', title: '얼굴부터 기둥에 정면충돌', desc: '단단한 벽돌 기둥에 튕겨 나가며 카트가 산산조각 났습니다.', hint: '정답이 아닌 기둥 위치로 돌진하기' },
+          INFINITE_THIRD: { badge: '무한소수', title: '9.333333… 승강장에서 무한 진동', desc: '1/3 좌표가 나누어떨어지지 않아 기둥 속에서 영원히 떨고 있습니다.', hint: '목표가 아닐 때 9.33 부근으로 돌진하기' },
+          NORMAL_TRAIN: { badge: '일반 열차', title: '평범한 기차를 타버렸다', desc: '기둥 옆을 지나쳐 그대로 현실의 통근 열차에 올라탔습니다.', hint: '기둥 바로 양옆의 열차 구역으로 돌진하기' },
+          GLITCH_VOID: { badge: '세계의 이면', title: '9.99 경계의 틈으로 추락', desc: '9.99 승강장의 경계 버그에 빨려 들어가 하얀 공간으로 사라졌습니다.', hint: '왼쪽 끝 아슬아슬한 위치(9.99 부근)로 돌진하기' },
+          ARRESTED: { badge: '출입 금지', title: '승강장 밖으로 뛰쳐나가 체포', desc: '기세가 너무 좋아 출입 금지 구역에 난입해 역무원에게 붙잡혔습니다.', hint: '승강장 끝을 크게 벗어나 돌진하기' }
+        },
+        'zh-CN': {
+          SUCCESS: { badge: '突破', title: '顺利穿过柱子！', desc: '目测精准，直接冲进了魔法站台的另一侧。', hint: '在目标站台的误差范围内冲刺' },
+          HALF_STUCK: { badge: '差一点', title: '半个身子卡在柱子里', desc: '只差几厘米，下半身还留在车站里，被站务员拔了出来。', hint: '稍微偏离正确答案一点点冲刺' },
+          WALL_CRASH: { badge: '实心砖墙', title: '一头撞上硬砖柱', desc: '被坚硬的砖柱弹飞，行李车当场散架。', hint: '撞向非目标位置的砖柱' },
+          INFINITE_THIRD: { badge: '除不尽', title: '在 9.333333…站台无限震动', desc: '1/3 的坐标除不尽，被卡在柱子里永远抖动。', hint: '在非目标时冲向 9.33 附近' },
+          NORMAL_TRAIN: { badge: '普通列车', title: '坐上了普通火车', desc: '直接绕过柱子，坐着现实世界的通勤列车出发了。', hint: '冲进柱子左右两侧的列车区域' },
+          GLITCH_VOID: { badge: '世界背面', title: '掉进了 9.99 边界虚空', desc: '被 9.99 站台的边界漏洞吸走，消失在纯白空间里。', hint: '冲向最左边缘（9.99 附近）' },
+          ARRESTED: { badge: '禁止入内', title: '冲出站台被保安拦下', desc: '冲得太猛闯入禁区，当场被站务员按住。', hint: '大幅越过站台边缘冲刺' }
+        },
+        'zh-TW': {
+          SUCCESS: { badge: '突破', title: '順利穿過柱子！', desc: '目測精準，直接衝進了魔法月台的另一側。', hint: '在目標月台的誤差範圍內衝刺' },
+          HALF_STUCK: { badge: '差一點', title: '半個身子卡在柱子裡', desc: '只差幾公分，下半身還留在車站裡，被站務員拔了出來。', hint: '稍微偏離正確答案一點點衝刺' },
+          WALL_CRASH: { badge: '實心磚牆', title: '一頭撞上硬磚柱', desc: '被堅硬的磚柱彈飛，行李推車當場散架。', hint: '撞向非目標位置的磚柱' },
+          INFINITE_THIRD: { badge: '除不盡', title: '在 9.333333…月台無限震動', desc: '1/3 的座標除不盡，被卡在柱子裡永遠抖動。', hint: '在非目標時衝向 9.33 附近' },
+          NORMAL_TRAIN: { badge: '普通列車', title: '搭上了普通火車', desc: '直接繞過柱子，搭著現實世界的通勤列車出發了。', hint: '衝進柱子左右兩側的列車區域' },
+          GLITCH_VOID: { badge: '世界背面', title: '掉進了 9.99 邊界虛空', desc: '被 9.99 月台的邊界漏洞吸走，消失在純白空間裡。', hint: '衝向最左邊緣（9.99 附近）' },
+          ARRESTED: { badge: '禁止進入', title: '衝出月台被保全攔下', desc: '衝得太猛闖入禁區，當場被站務員壓制。', hint: '大幅越過月台邊緣衝刺' }
+        },
+        es: {
+          SUCCESS: { badge: 'Superado', title: '¡Atravesaste la columna!', desc: '¡Puntería perfecta! Cruzaste directo al andén mágico.', hint: 'Corre dentro del margen de la fracción objetivo' },
+          HALF_STUCK: { badge: 'Casi', title: '¡Medio atrapado en el pilar!', desc: 'Por unos centímetros. Tus piernas quedaron pataleando en la estación.', hint: 'Falla el objetivo por solo unos centímetros' },
+          WALL_CRASH: { badge: 'Ladrillo puro', title: '¡Choque frontal contra el muro!', desc: 'Tu carrito salió volando frente a pasajeros atónitos.', hint: 'Choca contra el pilar lejos del objetivo' },
+          INFINITE_THIRD: { badge: 'Periódico 1/3', title: 'Vibrando en 9.3333… sin fin', desc: 'Atrapado para siempre en un decimal periódico dentro del pilar.', hint: 'Corre cerca de 9.33 cuando no sea la meta' },
+          NORMAL_TRAIN: { badge: 'Tren normal', title: 'Subiste a un tren común', desc: 'Esquivaste el pilar y te fuiste en un tren de cercanías normal.', hint: 'Corre hacia las vías junto al pilar' },
+          GLITCH_VOID: { badge: 'Fuera de mapa', title: 'Caíste al vacío del 9.99', desc: 'Atravesaste el borde de la realidad hacia un abismo blanco.', hint: 'Corre justo al borde izquierdo (cerca de 9.99)' },
+          ARRESTED: { badge: 'Zona restringida', title: '¡Detenido fuera del andén!', desc: 'Corriste demasiado lejos e invadiste una zona prohibida.', hint: 'Corre mucho más allá de los bordes del andén' }
+        },
+        fr: {
+          SUCCESS: { badge: 'Franchi', title: 'Traversée réussie !', desc: 'Visée parfaite ! Vous avez franchi le mur vers la voie magique.', hint: 'Foncez dans la marge de la fraction cible' },
+          HALF_STUCK: { badge: 'Presque', title: 'Coincé à moitié dans le pilier !', desc: 'À quelques centimètres près. Vos jambes dépassent encore du mur.', hint: 'Ratez la cible de quelques centimètres seulement' },
+          WALL_CRASH: { badge: 'Mur solide', title: 'Collision frontale dans la brique !', desc: 'Votre chariot a volé en éclats devant les voyageurs médusés.', hint: 'Percutez le pilier loin de la cible' },
+          INFINITE_THIRD: { badge: 'Infini 1/3', title: 'Vibration infinie à 9,3333…', desc: 'Coincé dans une décimale infinie au cœur du pilier.', hint: 'Foncez près de 9.33 quand ce n\'est pas la cible' },
+          NORMAL_TRAIN: { badge: 'Train normal', title: 'Monté dans un train ordinaire', desc: 'Vous avez raté le pilier et pris un train de banlieue classique.', hint: 'Foncez sur les rails juste à côté du pilier' },
+          GLITCH_VOID: { badge: 'Hors limites', title: 'Chute dans le vide 9.99', desc: 'Aspiré par une faille de la réalité dans un néant tout blanc.', hint: 'Foncez tout au bord gauche (près de 9.99)' },
+          ARRESTED: { badge: 'Zone interdite', title: 'Interpellé hors du quai !', desc: 'Vous avez foncé bien au-delà du quai en zone interdite.', hint: 'Foncez largement au-delà des bords du quai' }
+        },
+        pt: {
+          SUCCESS: { badge: 'Passou', title: 'Atravessou a parede!', desc: 'Mira perfeita! Você entrou direto na plataforma mágica.', hint: 'Corra dentro da margem da fração alvo' },
+          HALF_STUCK: { badge: 'Quase lá', title: 'Preso pela metade no pilar!', desc: 'Por poucos centímetros. Suas pernas ficaram para fora na estação.', hint: 'Erre o alvo por apenas alguns centímetros' },
+          WALL_CRASH: { badge: 'Tijolo puro', title: 'Bateu de cara no pilar!', desc: 'Seu carrinho voou longe diante dos passageiros chocados.', hint: 'Acerte o pilar longe da fração alvo' },
+          INFINITE_THIRD: { badge: 'Dízima 1/3', title: 'Vibrando em 9,3333… sem fim', desc: 'Preso em uma dízima periódica infinita dentro do pilar.', hint: 'Corra perto de 9.33 quando não for o alvo' },
+          NORMAL_TRAIN: { badge: 'Trem comum', title: 'Embarcou num trem normal', desc: 'Passou ao lado do pilar e seguiu viagem num trem comum.', hint: 'Corra para os trilhos ao lado do pilar' },
+          GLITCH_VOID: { badge: 'Fora do mapa', title: 'Caiu no vazio do 9.99', desc: 'Atravessou a borda da realidade rumo a um abismo branco.', hint: 'Corra bem na borda esquerda (perto de 9.99)' },
+          ARRESTED: { badge: 'Área restrita', title: 'Detido fora da plataforma!', desc: 'Correu longe demais e invadiu uma área proibida da estação.', hint: 'Corra muito além das bordas da plataforma' }
+        }
+      };
+
+      function detectBrowserLang() {
+        const nav = (navigator.language || 'en').toLowerCase();
+        if (nav.startsWith('ja')) return 'ja';
+        if (nav.startsWith('ko')) return 'ko';
+        if (nav.startsWith('zh')) {
+          return (nav.includes('tw') || nav.includes('hk') || nav.includes('mo') || nav.includes('hant')) ? 'zh-TW' : 'zh-CN';
+        }
+        if (nav.startsWith('es')) return 'es';
+        if (nav.startsWith('fr')) return 'fr';
+        if (nav.startsWith('pt')) return 'pt';
+        return 'en';
+      }
+
+      let currentLang = 'ja';
+      try {
+        const savedLang = localStorage.getItem('p975_lang');
+        if (savedLang && SUPPORTED_LANGS.includes(savedLang)) {
+          currentLang = savedLang;
+        } else {
+          currentLang = detectBrowserLang();
+        }
+      } catch (e) {}
+
+      function t(key) {
+        return (I18N[currentLang] && I18N[currentLang][key] !== undefined) ? I18N[currentLang][key] : I18N.en[key];
+      }
+
+      function getOutcomeText(id) {
+        const base = OUTCOMES[id];
+        const loc = OUTCOMES_I18N[currentLang] && OUTCOMES_I18N[currentLang][id];
+        if (loc) {
+          return { ...base, ...loc, hint: loc.hint || loc.desc };
+        }
+        return base;
+      }
 
       // ==========================================
       // 1. Outcome Catalog (全7種)
@@ -644,6 +1155,18 @@
       const toastEl = document.getElementById('toast');
       const btnDashLabel = document.getElementById('btnDashLabel');
       const btnMute = document.getElementById('btnMute');
+      const btnLang = document.getElementById('btnLang');
+      const hdrTitleText = document.getElementById('hdrTitleText');
+      const btnGalleryLabel = document.getElementById('btnGalleryLabel');
+      const titleHeading = document.getElementById('titleHeading');
+      const titleSubtitle = document.getElementById('titleSubtitle');
+      const tutClearHeading = document.getElementById('tutClearHeading');
+      const tutClearDesc = document.getElementById('tutClearDesc');
+      const btnPostLabel = document.getElementById('btnPostLabel');
+      const btnShareEl = document.getElementById('btnShare');
+      const btnBackTitleEl = document.getElementById('btnBackTitle');
+      const galleryTitle = document.getElementById('galleryTitle');
+      const keyHintText = document.getElementById('keyHintText');
 
       // ==========================================
       // 6. Canvas Sizing & World Mapping
@@ -692,12 +1215,41 @@
         }
       }
 
+      function applyLanguage() {
+        document.documentElement.lang = currentLang;
+        document.title = t('docTitle');
+        hdrTitleText.textContent = t('titleHeading');
+        btnGalleryLabel.textContent = t('btnGallery');
+        btnLang.value = currentLang;
+        titleHeading.textContent = t('titleHeading');
+        titleSubtitle.textContent = t('titleSubtitle');
+        btnStartEndlessDirect.textContent = t('btnStartEndless');
+        tutClearHeading.textContent = t('tutClearHeading');
+        tutClearDesc.innerHTML = t('tutClearDesc');
+        btnEnterEndless.textContent = t('btnEnterEndless');
+        btnPostLabel.textContent = t('btnPost');
+        btnShareEl.textContent = t('btnCopy');
+        btnBackTitleEl.textContent = t('btnTitle');
+        galleryTitle.textContent = t('galleryTitle');
+        keyHintText.textContent = t('keyHint');
+        btnDashLabel.textContent = state.phase === 'DASHING' ? t('btnBoost') : t('btnDash');
+        if (state.phase === 'RESULT') {
+          btnRetry.textContent = state.mode === 'TUTORIAL' ? t('btnRetryTut') : t('btnRetryEndless');
+        }
+        if (state.phase === 'TUTORIAL_CLEAR' && state.lastResult) {
+          tutClearStat.textContent = t('fmtTutStat')(state.lastResult.actualVal, state.lastResult.cmDiff);
+        }
+        if (!galleryModal.classList.contains('hidden')) renderGallery();
+        updateVideoButtonState();
+      }
+
       function updateHUD() {
         hudStreak.textContent = String(state.streak);
         hudBest.textContent = String(state.bestStreak);
         hudCollectionCount.textContent = `${Object.keys(state.discovered).length}/7`;
         btnStartEndlessDirect.classList.toggle('hidden', !state.tutorialDone);
-        btnStart.textContent = state.tutorialDone ? 'チュートリアル (9と3/4番線)' : 'スタート';
+        btnStart.textContent = state.tutorialDone ? t('btnStartTut') : t('btnStartNew');
+        applyLanguage();
       }
 
       function renderTargetPlaque(cfg) {
@@ -742,7 +1294,7 @@
         hudModePill.textContent = cfg.subLabel;
 
         renderTargetPlaque(cfg);
-        btnDashLabel.textContent = '突撃';
+        btnDashLabel.textContent = t('btnDash');
         updateHUD();
         pushStageRecorder(cfg.mode === 'TUTORIAL' ? 0 : cfg.stage, cfg.mode === 'TUTORIAL' || cfg.stage === 1);
       }
@@ -910,9 +1462,9 @@
         btnSaveVideo.classList.toggle('opacity-45', !hasClip);
         btnSaveVideo.classList.toggle('cursor-not-allowed', !hasClip);
         if (state.resultRecPending) {
-          btnSaveVideoLabel.textContent = '動画を書き出し中…';
+          btnSaveVideoLabel.textContent = t('btnVideoRendering');
         } else {
-          btnSaveVideoLabel.textContent = hasClip ? 'プレイ動画を保存' : '録画なし';
+          btnSaveVideoLabel.textContent = hasClip ? t('btnVideoSave') : t('btnVideoNone');
         }
       }
 
@@ -932,13 +1484,13 @@
         state.phase = 'DASHING';
         state.dashProgress = 0;
         state.dashSpeedBonus = 0;
-        btnDashLabel.textContent = '加速！';
+        btnDashLabel.textContent = t('btnBoost');
         sfx.dashStart();
       }
 
       function showAutoClearBanner(actualVal, cmDiff) {
         state.canvasClearBanner = {
-          text: `${actualVal.toFixed(3)}番線（誤差 ${cmDiff}cm）`,
+          text: t('fmtClearDetail')(actualVal, cmDiff),
           life: 1.35,
           maxLife: 1.35
         };
@@ -1069,7 +1621,7 @@
 
         state.phase = 'RESULT';
         resultOverlay.classList.remove('hidden');
-        btnRetry.textContent = state.mode === 'TUTORIAL' ? 'もう一度 9と3/4番線に挑戦' : '連続チャレンジに再挑戦';
+        btnRetry.textContent = state.mode === 'TUTORIAL' ? t('btnRetryTut') : t('btnRetryEndless');
 
         // リザルト画面を1.8秒間キャンバスに映したまま録画してから確定させる！
         state.resultRecPending = state.stageRecorders.length > 0;
@@ -1081,26 +1633,27 @@
         finalizeRollingClip(0);
         const r = state.lastResult;
         state.phase = 'TUTORIAL_CLEAR';
-        tutClearStat.textContent = `${r.actualVal.toFixed(3)}番線（誤差 ${r.cmDiff}cm）`;
+        tutClearStat.textContent = t('fmtTutStat')(r.actualVal, r.cmDiff);
         tutorialClearOverlay.classList.remove('hidden');
       }
 
       function renderGallery() {
         galleryList.innerHTML = '';
-        Object.values(OUTCOMES).forEach(o => {
+        Object.values(OUTCOMES).forEach(base => {
+          const o = getOutcomeText(base.id);
           const unlocked = Boolean(state.discovered[o.id]);
           const card = document.createElement('div');
           card.className = `p-3 rounded-2xl border ${unlocked ? 'bg-white/5 border-white/10' : 'bg-slate-900/50 border-white/5 opacity-65'}`;
           card.innerHTML = `
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="text-[10px] font-black px-2 py-0.5 rounded-full border ${unlocked ? o.badgeClass : 'bg-slate-800 text-slate-400 border-slate-700'}">
-                ${unlocked ? o.badge : '？？？'}
+                ${unlocked ? o.badge : '???'}
               </span>
               <span class="text-[10px] font-bold ${unlocked ? 'text-emerald-400' : 'text-slate-500'}">
-                ${unlocked ? '発見済み' : '未発見'}
+                ${unlocked ? t('unlocked') : t('locked')}
               </span>
             </div>
-            <div class="font-black text-sm text-white mb-0.5">${unlocked ? o.title : '未発見'}</div>
+            <div class="font-black text-sm text-white mb-0.5">${unlocked ? o.title : t('lockedTitle')}</div>
             <div class="text-xs text-slate-400">${unlocked ? o.desc : o.hint}</div>
           `;
           galleryList.appendChild(card);
@@ -1124,16 +1677,18 @@
       function buildResultBodyText() {
         const r = state.lastResult;
         if (!r) return '';
+        const o = getOutcomeText(r.outcomeKey);
+        const label = t('fmtTargetLabel')(state.config.b, state.config.a);
         if (state.mode === 'ENDLESS') {
-          return `【9と3/4番線】連続チャレンジ 記録：${state.streak}連続突破（自己ベスト ${state.bestStreak}）\n最後：${r.targetLabel} に対し ${r.actualVal.toFixed(3)}番線『${r.outcome.title}』`;
+          return t('fmtShareEndless')(state.streak, state.bestStreak, label, r.actualVal, o.title);
         }
-        return `【9と3/4番線】${r.actualVal.toFixed(3)}番線に突撃！『${r.outcome.title}』`;
+        return t('fmtShareTut')(r.actualVal, o.title);
       }
 
       function buildShareText() {
         const body = buildResultBodyText();
         if (!body) return '';
-        return `${body}\n#${GAME_HASHTAG}\n${GAME_URL}`;
+        return `${body}\n#${t('hashtag')}\n${GAME_URL}`;
       }
 
       function isMobileDevice() {
@@ -1170,7 +1725,7 @@
         const text = buildShareText();
         if (!text) return;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast('コピーしました')).catch(() => fallbackCopy(text));
+          navigator.clipboard.writeText(text).then(() => showToast(t('toastCopied'))).catch(() => fallbackCopy(text));
         } else {
           fallbackCopy(text);
         }
@@ -1178,7 +1733,7 @@
 
       async function saveReplayVideo() {
         if (!state.lastClipBlob || state.lastClipBlob.size === 0) {
-          showToast('録画データがありません');
+          showToast(t('toastNoVideo'));
           return;
         }
         const ext = state.lastClipMime.includes('mp4') ? 'mp4' : 'webm';
@@ -1212,10 +1767,10 @@
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 4000);
         const label = isTut
-          ? 'プレイ動画を保存しました'
+          ? t('toastVideoTut')
           : (state.lastClipStartStage === state.lastClipEndStage
-              ? `STAGE ${state.lastClipEndStage} の動画を保存しました`
-              : `STAGE ${state.lastClipStartStage}〜${state.lastClipEndStage} の動画を保存しました`);
+              ? t('fmtVideoSingle')(state.lastClipEndStage)
+              : t('fmtVideoRange')(state.lastClipStartStage, state.lastClipEndStage));
         showToast(label);
       }
 
@@ -1226,7 +1781,7 @@
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); showToast('コピーしました'); } catch (e) {}
+        try { document.execCommand('copy'); showToast(t('toastCopied')); } catch (e) {}
         document.body.removeChild(ta);
       }
 
@@ -2018,37 +2573,83 @@
           ctx.textAlign = 'center';
           ctx.fillText(cfg.subLabel, viewW / 2, by + 13);
 
-          // Mixed fraction: "9 と [b / a] 番線"
+          // Mixed fraction plaque dynamically centered for all 8 languages
           const cy = by + 40;
           const cx = viewW / 2;
+          const plaque = t('plaque');
+          const cjkFont = '"Noto Sans JP", "Apple SD Gothic Neo", "Malgun Gothic", "PingFang SC", "Microsoft YaHei", sans-serif';
+          const barW = Math.max(20, Math.max(String(cfg.a).length, String(cfg.b).length) * 10 + 8);
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
 
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '900 26px "Inter", sans-serif';
-          ctx.fillText('9', cx - 54, cy);
+          if (plaque.mode === 'pre') {
+            ctx.font = '800 13px "Inter", sans-serif';
+            const preW = ctx.measureText(plaque.prefix).width;
+            const nineW = 18;
+            const gap1 = 10;
+            const gap2 = 8;
+            const totalW = preW + gap1 + nineW + gap2 + barW;
+            let x = cx - totalW / 2;
 
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '700 13px "Noto Sans JP", sans-serif';
-          ctx.fillText('と', cx - 32, cy + 2);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillText(plaque.prefix, x + preW / 2, cy + 1);
+            x += preW + gap1;
 
-          // Stacked fraction b / a
-          const fx = cx - 2;
-          ctx.fillStyle = '#fde047';
-          ctx.font = '900 15px "Inter", sans-serif';
-          ctx.fillText(String(cfg.b), fx, cy - 10);
-          ctx.fillText(String(cfg.a), fx, cy + 11);
-          const barW = Math.max(20, String(cfg.a).length * 10 + 8);
-          ctx.strokeStyle = '#fde047';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(fx - barW / 2, cy);
-          ctx.lineTo(fx + barW / 2, cy);
-          ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 26px "Inter", sans-serif';
+            ctx.fillText('9', x + nineW / 2, cy);
+            x += nineW + gap2;
 
-          ctx.fillStyle = '#e2e8f0';
-          ctx.font = '700 14px "Noto Sans JP", sans-serif';
-          ctx.fillText('番線', cx + 44, cy + 2);
+            const fx = x + barW / 2;
+            ctx.fillStyle = '#fde047';
+            ctx.font = '900 15px "Inter", sans-serif';
+            ctx.fillText(String(cfg.b), fx, cy - 10);
+            ctx.fillText(String(cfg.a), fx, cy + 11);
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(fx - barW / 2, cy);
+            ctx.lineTo(fx + barW / 2, cy);
+            ctx.stroke();
+          } else {
+            const nineW = 18;
+            ctx.font = `700 13px ${cjkFont}`;
+            const connW = ctx.measureText(plaque.conn).width;
+            ctx.font = `700 14px ${cjkFont}`;
+            const sufW = ctx.measureText(plaque.suffix).width;
+            const gap1 = 7;
+            const gap2 = 8;
+            const gap3 = 8;
+            const totalW = nineW + gap1 + connW + gap2 + barW + gap3 + sufW;
+            let x = cx - totalW / 2;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 26px "Inter", sans-serif';
+            ctx.fillText('9', x + nineW / 2, cy);
+            x += nineW + gap1;
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = `700 13px ${cjkFont}`;
+            ctx.fillText(plaque.conn, x + connW / 2, cy + 2);
+            x += connW + gap2;
+
+            const fx = x + barW / 2;
+            ctx.fillStyle = '#fde047';
+            ctx.font = '900 15px "Inter", sans-serif';
+            ctx.fillText(String(cfg.b), fx, cy - 10);
+            ctx.fillText(String(cfg.a), fx, cy + 11);
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(fx - barW / 2, cy);
+            ctx.lineTo(fx + barW / 2, cy);
+            ctx.stroke();
+            x += barW + gap3;
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = `700 14px ${cjkFont}`;
+            ctx.fillText(plaque.suffix, x + sufW / 2, cy + 2);
+          }
 
           // Countdown timer bar
           const barPad = 18;
@@ -2130,7 +2731,8 @@
         ctx.font = '900 11px "Noto Sans JP", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(r.outcome.badge, cx + pad + 44, y + 1);
+        const oLoc = getOutcomeText(r.outcomeKey);
+        ctx.fillText(oLoc.badge, cx + pad + 44, y + 1);
 
         if (r.isNew) {
           ctx.fillStyle = '#fbbf24';
@@ -2147,12 +2749,12 @@
         ctx.fillStyle = '#ffffff';
         ctx.font = '900 20px "Noto Sans JP", sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText(r.outcome.title, cx + pad, y);
+        ctx.fillText(oLoc.title, cx + pad, y);
 
         y += 22;
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 12px "Noto Sans JP", sans-serif';
-        ctx.fillText(r.outcome.desc, cx + pad, y);
+        ctx.fillText(oLoc.desc, cx + pad, y);
 
         // Score & Best row (Endless mode)
         if (state.mode === 'ENDLESS') {
@@ -2168,7 +2770,7 @@
           ctx.fillStyle = '#94a3b8';
           ctx.font = '700 10px "Noto Sans JP", sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('連続突破', cx + pad + halfW / 2, y + 14);
+          ctx.fillText(t('resStreak'), cx + pad + halfW / 2, y + 14);
           ctx.fillStyle = '#fbbf24';
           ctx.font = '900 22px "Inter", monospace';
           ctx.fillText(String(state.streak), cx + pad + halfW / 2, y + 34);
@@ -2182,7 +2784,7 @@
           ctx.stroke();
           ctx.fillStyle = '#94a3b8';
           ctx.font = '700 10px "Noto Sans JP", sans-serif';
-          ctx.fillText('自己ベスト', rx + halfW / 2, y + 14);
+          ctx.fillText(t('resBest'), rx + halfW / 2, y + 14);
           ctx.fillStyle = '#34d399';
           ctx.font = '900 22px "Inter", monospace';
           ctx.fillText(String(state.bestStreak), rx + halfW / 2, y + 34);
@@ -2206,17 +2808,18 @@
         ctx.fillStyle = '#94a3b8';
         ctx.font = '700 11px "Noto Sans JP", sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('突撃位置', ix, y + 20);
+        ctx.fillText(t('resImpact'), ix, y + 20);
 
         ctx.fillStyle = '#fbbf24';
         ctx.font = '900 22px "Inter", monospace';
         ctx.textAlign = 'right';
-        ctx.fillText(`${r.actualVal.toFixed(3)} 番線`, ix + iw, y + 20);
+        ctx.fillText(t('fmtPlatformVal')(r.actualVal), ix + iw, y + 20);
 
-        const dir = r.diff < 0 ? '左（10寄り）' : '右（9寄り）';
+        const dir = r.diff < 0 ? t('dirLeft') : t('dirRight');
+        const tLabel = t('fmtTargetLabel')(state.config.b, state.config.a);
         ctx.fillStyle = '#fda4af';
         ctx.font = '700 11px "Noto Sans JP", sans-serif';
-        ctx.fillText(`目標 ${r.targetLabel}（${r.targetVal.toFixed(3)}）まで約 ${Math.max(1, r.cmDiff)}cm ${dir}`, ix + iw, y + 40);
+        ctx.fillText(t('fmtErrorLine')(tLabel, r.targetVal.toFixed(3), Math.max(1, r.cmDiff), dir), ix + iw, y + 40);
 
         // Visual ruler (Left 10.00 -> Right 9.00)
         const ry = y + 74;
@@ -2241,7 +2844,7 @@
         ctx.fillRect(tx - 1, ry - 9, 2, 18);
         ctx.font = '900 9px "Noto Sans JP", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('正解', tx, ry - 14);
+        ctx.fillText(t('resTargetPin'), tx, ry - 14);
 
         // Player dot
         const plx = ix + playerFrac * iw;
@@ -2332,6 +2935,15 @@
 
       galleryModal.addEventListener('click', (e) => {
         if (e.target === galleryModal) galleryModal.classList.add('hidden');
+      });
+
+      btnLang.addEventListener('change', () => {
+        sfx.init();
+        if (SUPPORTED_LANGS.includes(btnLang.value)) {
+          currentLang = btnLang.value;
+          try { localStorage.setItem('p975_lang', currentLang); } catch (e) {}
+          updateHUD();
+        }
       });
 
       btnMute.addEventListener('click', () => {
