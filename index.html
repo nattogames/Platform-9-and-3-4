@@ -66,43 +66,43 @@
     }
   </style>
 </head>
-<body class="flex flex-col h-[100dvh] w-screen bg-[#090d16] text-slate-100">
+<body class="fixed inset-0 flex flex-col h-[100dvh] w-screen overflow-hidden bg-[#090d16] text-slate-100">
 
-  <!-- Minimal Product Header -->
-  <header class="flex items-center justify-between px-4 sm:px-6 py-2.5 bg-slate-950/90 border-b border-white/10 shrink-0 z-20">
-    <div class="flex items-center gap-3 min-w-0">
-      <button id="btnLogoHome" type="button" class="flex items-center gap-2.5 text-left group">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-400 text-slate-950 font-black text-sm tracking-tight shadow">
+  <!-- Minimal Product Header (Zero-overlap on mobile & desktop) -->
+  <header class="flex items-center justify-between gap-2 px-3 sm:px-6 py-2 bg-slate-950/90 border-b border-white/10 shrink-0 z-20">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
+      <button id="btnLogoHome" type="button" class="flex items-center gap-2 text-left group shrink-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-400 text-slate-950 font-black text-sm tracking-tight shadow shrink-0">
           9¾
         </span>
-        <span class="font-black text-sm sm:text-base tracking-wide text-slate-100 group-hover:text-amber-300 transition-colors">
+        <span class="hidden sm:inline whitespace-nowrap font-black text-base tracking-wide text-slate-100 group-hover:text-amber-300 transition-colors">
           9と3/4番線
         </span>
       </button>
-      <span id="hudModePill" class="hidden text-[11px] font-extrabold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-white/10 text-amber-300 border border-amber-400/30">
+      <span id="hudModePill" class="hidden md:inline-block whitespace-nowrap text-[11px] font-extrabold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-white/10 text-amber-300 border border-amber-400/30">
         TUTORIAL
       </span>
     </div>
 
-    <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-      <div class="flex items-center gap-3 text-xs font-bold">
-        <div class="flex items-baseline gap-1.5">
+    <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-3 text-xs font-bold whitespace-nowrap">
+        <div class="flex items-baseline gap-1">
           <span class="text-[10px] uppercase tracking-wider text-slate-400">Score</span>
-          <span id="hudStreak" class="font-mono text-base font-black text-amber-400">0</span>
+          <span id="hudStreak" class="font-mono text-sm sm:text-base font-black text-amber-400">0</span>
         </div>
         <div class="h-3.5 w-px bg-white/10"></div>
-        <div class="flex items-baseline gap-1.5">
+        <div class="flex items-baseline gap-1">
           <span class="text-[10px] uppercase tracking-wider text-slate-400">Best</span>
-          <span id="hudBest" class="font-mono text-base font-black text-emerald-400">0</span>
+          <span id="hudBest" class="font-mono text-sm sm:text-base font-black text-emerald-400">0</span>
         </div>
       </div>
 
-      <button id="btnGallery" type="button" class="game-btn flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-lg">
-        <span>コレクション</span>
+      <button id="btnGallery" type="button" class="game-btn whitespace-nowrap flex items-center gap-1 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-1.5 rounded-lg">
+        <span>図鑑</span>
         <span id="hudCollectionCount" class="font-mono text-[11px] text-amber-300">0/7</span>
       </button>
 
-      <button id="btnMute" type="button" class="game-btn w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-sm rounded-lg" aria-label="音声切り替え">
+      <button id="btnMute" type="button" class="game-btn w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-sm rounded-lg shrink-0" aria-label="音声切り替え">
         🔊
       </button>
     </div>
@@ -199,7 +199,7 @@
               もう一度挑戦
             </button>
             <div class="grid grid-cols-2 gap-2">
-              <button id="btnTweetX" type="button" class="game-btn py-2 px-3 rounded-xl bg-black hover:bg-neutral-900 border border-white/20 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5">
+              <button id="btnPostResult" type="button" class="game-btn py-2 px-3 rounded-xl bg-black hover:bg-neutral-900 border border-white/20 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5">
                 <span class="text-sm leading-none">𝕏</span>
                 <span>結果をポスト</span>
               </button>
@@ -634,7 +634,7 @@
 
       const resultOverlay = document.getElementById('resultOverlay');
       const btnRetry = document.getElementById('btnRetry');
-      const btnTweetX = document.getElementById('btnTweetX');
+      const btnPostResult = document.getElementById('btnPostResult');
       const btnSaveVideo = document.getElementById('btnSaveVideo');
       const btnSaveVideoLabel = document.getElementById('btnSaveVideoLabel');
 
@@ -737,6 +737,7 @@
 
         targetHud.classList.add('hidden');
         hudModePill.classList.remove('hidden');
+        hudModePill.classList.add('hidden', 'md:inline-block');
         hudModePill.textContent = cfg.subLabel;
 
         renderTargetPlaque(cfg);
@@ -2152,7 +2153,7 @@
         }
 
         // Coordinate & Visual Ruler box
-        const boxH = Math.max(96, cy + cardH - y - 14);
+        const boxH = Math.max(106, cy + cardH - y - 14);
         ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
         ctx.beginPath();
@@ -2178,7 +2179,7 @@
         ctx.fillText(`目標 ${r.targetLabel}（${r.targetVal.toFixed(3)}）まで約 ${Math.max(1, r.cmDiff)}cm ${dir}`, ix + iw, y + 40);
 
         // Visual ruler (Left 10.00 -> Right 9.00)
-        const ry = y + 66;
+        const ry = y + 74;
         ctx.fillStyle = '#1e293b';
         ctx.beginPath();
         ctx.roundRect(ix, ry, iw, 7, 3.5);
@@ -2276,7 +2277,7 @@
 
       document.getElementById('btnShare').addEventListener('click', copyShareText);
       btnSaveVideo.addEventListener('click', saveReplayVideo);
-      btnTweetX.addEventListener('click', shareToX);
+      btnPostResult.addEventListener('click', shareToX);
       document.getElementById('btnBackTitle').addEventListener('click', goHome);
 
       document.getElementById('btnGallery').addEventListener('click', () => {
@@ -2354,7 +2355,7 @@
       });
       canvas.addEventListener('pointercancel', () => { state.pointerDragging = false; });
 
-      // Explicit touch listeners with passive:false for rock-solid iOS Safari / Android finger tracking
+      // Explicit window-level + canvas touch listeners with passive:false for BOTH tap-to-move and continuous finger slide!
       canvas.addEventListener('touchstart', (e) => {
         if (state.phase !== 'AIMING' || !e.touches.length) return;
         e.preventDefault();
@@ -2362,13 +2363,18 @@
         state.pointerDragging = true;
         trackFingerX(e.touches[0].clientX);
       }, { passive: false });
-      canvas.addEventListener('touchmove', (e) => {
-        if (state.phase !== 'AIMING' || !e.touches.length) return;
+      window.addEventListener('touchmove', (e) => {
+        if (!state.pointerDragging || state.phase !== 'AIMING' || !e.touches.length) return;
         e.preventDefault();
         trackFingerX(e.touches[0].clientX);
       }, { passive: false });
-      canvas.addEventListener('touchend', () => { state.pointerDragging = false; });
-      canvas.addEventListener('touchcancel', () => { state.pointerDragging = false; });
+      window.addEventListener('touchend', () => { state.pointerDragging = false; });
+      window.addEventListener('touchcancel', () => { state.pointerDragging = false; });
+      window.addEventListener('pointermove', (e) => {
+        if (!state.pointerDragging || state.phase !== 'AIMING') return;
+        trackFingerX(e.clientX);
+      });
+      window.addEventListener('pointerup', () => { state.pointerDragging = false; });
 
       window.addEventListener('keydown', (e) => {
         if (e.code === 'ArrowLeft' || e.code === 'KeyA') state.keys.left = true;
